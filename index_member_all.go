@@ -64,8 +64,8 @@ func (cli *Client) IndexMemberAll(opts ...indexMemberAllOpt) ([]IndexMember, err
 		return v.(string)
 	}
 	for i, item := range data {
-		inDate, _ := time.ParseInLocation("20060102", item[idxInDate].(string), time.Local)
-		outDate, _ := time.ParseInLocation("20060102", item[idxOutDate].(string), time.Local)
+		inDate, _ := time.ParseInLocation("20060102", toString(item[idxInDate]), time.Local)
+		outDate, _ := time.ParseInLocation("20060102", toString(item[idxOutDate]), time.Local)
 		items[i] = IndexMember{
 			L1Code:  toString(item[idxL1Code]),
 			L1Name:  toString(item[idxL1Name]),
